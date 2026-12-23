@@ -16,9 +16,9 @@ export const viewport: Viewport = {
 }
 
 const SITE_URL = 'https://www.traflinq.com'
-const SITE_TITLE = 'Traflinq — Employee Transport & Corporate Travel Management Platform'
+const SITE_TITLE = 'Traflinq — Employee Transport Management Platform'
 const SITE_DESCRIPTION =
-  'Traflinq is the managed mobility platform for enterprises: optimize employee shuttle routes, govern travel policy and reconcile vendor invoices in one place.'
+  'Traflinq is the managed mobility platform for enterprises: optimize employee shuttle routes, track fleets live and reconcile vendor invoices in one place.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,7 +29,6 @@ export const metadata: Metadata = {
     'employee transport management',
     'corporate shuttle software',
     'managed mobility platform',
-    'corporate travel management',
     'fleet vendor reconciliation',
     'workforce commute optimization',
   ],

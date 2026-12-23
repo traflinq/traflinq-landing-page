@@ -6,9 +6,8 @@ import { AnchorScrollHandler } from "@/components/anchor-scroll-handler"
 // Below-the-fold sections: code-split for faster initial load
 const SelfAuditSection = dynamic(() => import("@/components/self-audit-section").then(m => ({ default: m.SelfAuditSection })))
 const CarbonEsgSection = dynamic(() => import("@/components/carbon-esg-section").then(m => ({ default: m.CarbonEsgSection })))
-const OperationsSwitcherSection = dynamic(() => import("@/components/operations-switcher-section").then(m => ({ default: m.OperationsSwitcherSection })))
+const OperationsSection = dynamic(() => import("@/components/operations-section").then(m => ({ default: m.OperationsSection })))
 const PillarsSection = dynamic(() => import("@/components/pillars-section").then(m => ({ default: m.PillarsSection })))
-const TravelSection = dynamic(() => import("@/components/travel-section").then(m => ({ default: m.TravelSection })))
 const TeamSection = dynamic(() => import("@/components/team-section").then(m => ({ default: m.TeamSection })))
 const OperationalSuccessReports = dynamic(() => import("@/components/operational-success-reports").then(m => ({ default: m.OperationalSuccessReports })))
 const PlatformSection = dynamic(() => import("@/components/platform-section").then(m => ({ default: m.PlatformSection })))
@@ -22,9 +21,8 @@ export default function SaudiLanding() {
       <AnchorScrollHandler />
       <Navbar />
       <HeroSection />
-      <OperationsSwitcherSection />
+      <OperationsSection />
       <PillarsSection />
-      <TravelSection />
       <SelfAuditSection />
       <CarbonEsgSection />
       <TeamSection />

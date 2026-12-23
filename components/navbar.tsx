@@ -26,7 +26,6 @@ export function Navbar() {
   const navItems = [
     { id: "platform", name: t("platform"), href: `${basePath}/#command-center` },
     { id: "solutions", name: t("solutions"), href: `${basePath}/#operations` },
-    { id: "travel", name: t("travel"), href: `${basePath}/#travel` },
     { id: "security", name: t("security"), href: `${basePath}/#institutional-trust` },
     { id: "about", name: t("about"), href: `${basePath}/#team` },
     { id: "briefing", name: t("briefing"), href: `${basePath}/request-briefing` },

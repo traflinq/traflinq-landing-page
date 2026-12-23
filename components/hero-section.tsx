@@ -620,7 +620,7 @@ export function HeroSection() {
         {/* Proof strip */}
         <div className="mt-16 border-t border-border pt-8 sm:mt-20">
           <p className="sr-only">{t("proof.label")}</p>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-8">
             {proof.map((item) => (
               <div key={item.label} className="lg:border-s lg:border-border lg:ps-6 lg:first:border-s-0 lg:first:ps-0">
                 <dt className="sr-only">{item.label}</dt>

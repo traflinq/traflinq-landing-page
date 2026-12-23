@@ -6,28 +6,20 @@ import { motion } from "framer-motion"
 import { reveal, revealAfterHeading } from "@/lib/motion"
 import { useTranslations } from "next-intl"
 import { usePathname } from "next/navigation"
-import { ArrowRight, Bus, ClipboardCheck, MapPin, Plane, Sparkles, Wallet } from "@/components/icons"
+import { ArrowRight, MapPin, Sparkles, Wallet } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import CountUp from "@/components/CountUp"
 import {
   calculateCommuteMetrics,
-  calculateTravelMetrics,
   CURRENCY_EXAMPLES,
-  TRAVEL_CURRENCY_EXAMPLES,
   formatMoney,
   hasValidInputs,
   parseNumericInput,
   type AuditCurrency,
-  type AuditMode,
 } from "@/lib/self-audit"
 
 const CALENDAR_URL = "https://calendar.app.google/qeHQgMANfWNr77yz6"
-
-const MODES = [
-  { key: "commute", icon: Bus },
-  { key: "travel", icon: Plane },
-] as const
 
 const PILLAR_KEYS = [
   { key: "cost", icon: Wallet },
@@ -41,13 +33,12 @@ export function SelfAuditSection() {
   const isSaudiRoute = pathname === "/sa" || pathname.startsWith("/sa/")
   const basePath = isSaudiRoute ? "/sa" : ""
   const [inputsValid, setInputsValid] = useState(false)
-  const [mode, setMode] = useState<AuditMode>("commute")
   const [localCurrency, setLocalCurrency] = useState<Exclude<AuditCurrency, "SAR">>("PKR")
 
   return (
     <section
       id="self-audit"
-      className="scroll-mt-20 border-t border-border bg-surface py-24 sm:py-32"
+      className="scroll-mt-20 border-t border-border bg-surface-raised py-24 sm:py-32"
     >
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <div className="pointer-events-none absolute inset-0">
@@ -62,28 +53,6 @@ export function SelfAuditSection() {
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-7 text-fg-secondary sm:text-lg sm:leading-8">
             {t("subtext")}
           </p>
-
-          <div
-            role="tablist"
-            aria-label={t("title")}
-            className="mx-auto mt-8 inline-flex flex-wrap items-center justify-center gap-1 rounded-full bg-subtle p-1"
-          >
-            {MODES.map(({ key, icon: Icon }) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={mode === key}
-                onClick={() => setMode(key)}
-                className={`focus-ring inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors sm:text-sm ${
-                  mode === key ? "bg-card text-foreground shadow-[var(--shadow-card)] ring-1 ring-border" : "text-fg-secondary hover:text-foreground"
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                {t(`modes.${key}`)}
-              </button>
-            ))}
-          </div>
         </motion.div>
 
         <div className="relative grid items-stretch gap-5 lg:grid-cols-2">
@@ -91,8 +60,6 @@ export function SelfAuditSection() {
             className="panel flex h-full flex-col rounded-2xl p-5 sm:p-7"
           >
             <AuditFormCard
-              key={mode}
-              mode={mode}
               isSaudiRoute={isSaudiRoute}
               localCurrency={localCurrency}
               onCurrencyChange={setLocalCurrency}
@@ -117,9 +84,9 @@ export function SelfAuditSection() {
                       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-sm font-semibold text-foreground">{t(`${mode}.pillars.${key}.title`)}</h3>
+                      <h3 className="text-sm font-semibold text-foreground">{t(`commute.pillars.${key}.title`)}</h3>
                       <p className="mt-0.5 text-sm leading-snug text-fg-secondary">
-                        {t(`${mode}.pillars.${key}.description`)}
+                        {t(`commute.pillars.${key}.description`)}
                       </p>
                     </div>
                   </div>
@@ -168,13 +135,11 @@ export function SelfAuditSection() {
 }
 
 function AuditFormCard({
-  mode,
   isSaudiRoute,
   localCurrency,
   onCurrencyChange,
   onValidityChange,
 }: {
-  mode: AuditMode
   isSaudiRoute: boolean
   localCurrency: Exclude<AuditCurrency, "SAR">
   onCurrencyChange: (currency: Exclude<AuditCurrency, "SAR">) => void
@@ -182,7 +147,6 @@ function AuditFormCard({
 }) {
   const t = useTranslations("landing.selfAuditFlow")
   const currency: AuditCurrency = isSaudiRoute ? "SAR" : localCurrency
-  const examples = mode === "commute" ? CURRENCY_EXAMPLES : TRAVEL_CURRENCY_EXAMPLES
 
   const [monthlySpendInput, setMonthlySpendInput] = useState("")
   const [secondInput, setSecondInput] = useState("")
@@ -194,36 +158,22 @@ function AuditFormCard({
   const inputsComplete = hasValidInputs(monthlySpend, second, third)
   const money = (amount: number) => formatMoney(amount, currency)
 
-  const commute =
-    mode === "commute" && inputsComplete && monthlySpend !== null && second !== null && third !== null
+  const metrics =
+    inputsComplete && monthlySpend !== null && second !== null && third !== null
       ? calculateCommuteMetrics(monthlySpend, second, third)
       : null
-  const travel =
-    mode === "travel" && inputsComplete && monthlySpend !== null && third !== null
-      ? calculateTravelMetrics(monthlySpend, third)
-      : null
-  const metrics = commute ?? travel
 
   const percent = (n: number) => `${Math.round(n * 100)}%`
-  const tiles: { label: string; value: string }[] = commute
+  const tiles: { label: string; value: string }[] = metrics
     ? [
-        { label: t("commute.metrics.first"), value: percent(commute.routeEfficiencyGain) },
+        { label: t("commute.metrics.first"), value: percent(metrics.routeEfficiencyGain) },
         {
           label: t("commute.metrics.second"),
-          value: `${percent(commute.currentUtilization)} → ${percent(commute.projectedUtilization)}`,
+          value: `${percent(metrics.currentUtilization)} → ${percent(metrics.projectedUtilization)}`,
         },
-        { label: t("commute.metrics.third"), value: money(commute.monthlyLeakageRecovery) },
+        { label: t("commute.metrics.third"), value: money(metrics.monthlyLeakageRecovery) },
       ]
-    : travel
-      ? [
-          { label: t("travel.metrics.first"), value: money(travel.policyLeakagePrevented) },
-          {
-            label: t("travel.metrics.second"),
-            value: t("travel.metrics.hours", { hours: Math.round(travel.hoursSaved).toLocaleString("en-US") }),
-          },
-          { label: t("travel.metrics.third"), value: money(travel.vendorRateYield) },
-        ]
-      : []
+    : []
 
   useEffect(() => {
     onValidityChange(inputsComplete)
@@ -286,29 +236,29 @@ function AuditFormCard({
 
         {field(
           "monthly-spend",
-          t(`${mode}.fields.monthlySpend`, { currency }),
+          t("commute.fields.monthlySpend", { currency }),
           monthlySpendInput,
           setMonthlySpendInput,
           setMonthlySpend,
-          t(`${mode}.fields.monthlySpendPlaceholder`, { example: examples[currency] }),
+          t("commute.fields.monthlySpendPlaceholder", { example: CURRENCY_EXAMPLES[currency] }),
         )}
 
         <div className="grid grid-cols-2 gap-4">
           {field(
             "audit-second",
-            t(`${mode}.fields.second`),
+            t("commute.fields.second"),
             secondInput,
             setSecondInput,
             setSecond,
-            t(`${mode}.fields.secondPlaceholder`),
+            t("commute.fields.secondPlaceholder"),
           )}
           {field(
             "audit-third",
-            t(`${mode}.fields.third`),
+            t("commute.fields.third"),
             thirdInput,
             setThirdInput,
             setThird,
-            t(`${mode}.fields.thirdPlaceholder`),
+            t("commute.fields.thirdPlaceholder"),
           )}
         </div>
       </div>
@@ -322,7 +272,7 @@ function AuditFormCard({
                   {t("output.label")}
                 </p>
                 <span className="rounded-full border border-brand/20 bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand-ink">
-                  {t(`${mode}.rateHint`)}
+                  {t("commute.rateHint")}
                 </span>
               </div>
               <p dir="ltr" className="mt-1.5 text-start text-3xl font-bold tabular-nums text-brand-ink sm:text-4xl">
@@ -362,7 +312,7 @@ function AuditFormCard({
           </div>
         ) : (
           <div className="flex min-h-[120px] flex-col justify-center rounded-2xl border border-dashed border-border bg-card px-5 py-5 text-center">
-            <p className="text-sm text-fg-secondary">{t(`${mode}.emptyPrompt`)}</p>
+            <p className="text-sm text-fg-secondary">{t("commute.emptyPrompt")}</p>
             <div className="mt-4 space-y-2 opacity-40">
               <div className="h-2 w-full rounded-full bg-muted" />
               <div className="h-2 w-[70%] rounded-full bg-brand/25" />
