@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Contact Sales & Support',
-  description: 'Talk to the Traflinq team about employee transport, corporate travel and fleet reconciliation for your enterprise.',
+  description: 'Talk to the Traflinq team about employee transport and fleet reconciliation for your enterprise.',
   alternates: { canonical: '/support' },
 }
 

@@ -28,12 +28,12 @@ export function PillarsSection() {
                 <div className="icon-tile mt-6 h-12 w-12 border-brand/30 bg-brand/10 text-brand-ink">
                   <Route className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <p className="mt-6 text-xs font-medium text-muted-foreground">{t("items.search.tag")}</p>
+                <p className="mt-6 text-xs font-medium text-muted-foreground">{t("items.command.tag")}</p>
                 <h3 className="mt-2 text-balance text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
-                  {t("items.search.title")}
+                  {t("items.command.title")}
                 </h3>
                 <p className="mt-4 max-w-md text-pretty text-[15px] leading-7 text-fg-secondary">
-                  {t("items.search.description")}
+                  {t("items.command.description")}
                 </p>
               </div>
 
@@ -46,7 +46,7 @@ export function PillarsSection() {
                   </div>
                   <Image
                     src="/command-center-preview.png"
-                    alt={t("items.search.title")}
+                    alt={t("items.command.title")}
                     width={1024}
                     height={472}
                     sizes="(max-width: 1024px) 100vw, 720px"

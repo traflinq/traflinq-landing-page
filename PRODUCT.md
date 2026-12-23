@@ -8,7 +8,7 @@ web
 
 ## Users
 
-- **Primary: buyers evaluating Traflinq.** Facilities, HR and daily transport-operations leads (the site names "Facilities, HR, And Daily Transport Operations Teams"), plus enterprise travel and approval teams and the finance people who sign off on transport spend. They arrive to understand what Traflinq does, whether it can cut their transport costs, and whether it is credible enough to book a demo.
+- **Primary: buyers evaluating Traflinq.** Facilities, HR and daily transport-operations leads (the site names "Facilities, HR, And Daily Transport Operations Teams"), plus the finance people who sign off on transport spend. They arrive to understand what Traflinq does, whether it can cut their transport costs, and whether it is credible enough to book a demo.
 - **Secondary:** existing clients and job seekers looking for support, careers and legal pages.
 - The product itself (portals for company admins, Traflinq operations and vendors) lives in the separate `cort-webapp` repository; its PRODUCT.md is the source for product facts.
 

@@ -25,7 +25,7 @@ export default function OpengraphImage() {
           <span style={{ color: '#e8692e' }}>Every Employee Moves.</span>
         </div>
         <div style={{ display: 'flex', marginTop: 36, fontSize: 30, color: 'rgba(255,255,255,0.6)' }}>
-          Employee transport &amp; corporate travel, orchestrated.
+          Daily employee transport, orchestrated.
         </div>
       </div>
     ),

@@ -6,14 +6,13 @@
       "security": "Security",
       "about": "About",
       "briefing": "Briefing",
-      "selfAudit": "Self-Audit",
-      "travel": "Travel"
+      "selfAudit": "Self-Audit"
     },
     "hero": {
       "badge": "Unified Mobility Platform (UMP)",
       "titleLine1": "One Platform.",
       "titleHighlight": "Every Employee Moves.",
-      "description": "From daily shift commutes to cross-country business trips. Search, orchestrate, policy-check, and reconcile every flight, rail, bus, and fleet ride in one central software layer.",
+      "description": "Run every daily shift commute, shuttle route and fleet ride from one central software layer. Plan routes, track vehicles live, control approvals and reconcile every vendor invoice.",
       "map": {
         "liveMap": "Live Map",
         "before": "Before",
@@ -34,8 +33,7 @@
       "rotatingPrefix": "Orchestrating every",
       "rotatingWords": [
         "shift commute",
-        "flight",
-        "rail journey",
+        "shuttle route",
         "bus ride",
         "fleet ride"
       ],
@@ -47,14 +45,6 @@
             "label": "Fleets operating in Karachi & Lahore"
           },
           {
-            "value": "4",
-            "label": "Transport modes in one search"
-          },
-          {
-            "value": "2",
-            "label": "Operations — daily commute & business travel"
-          },
-          {
             "value": "1",
             "label": "Audit trail for every approval & invoice"
           }
@@ -63,47 +53,36 @@
     },
     "operations": {
       "eyebrow": "Operations Dimension",
-      "title": "Two Operations. One Platform.",
+      "title": "Daily Workforce Transit. One Platform.",
       "rows": {
         "dimension": "Operations Dimension",
         "capabilities": "Core Capabilities",
         "audience": "Built For"
       },
-      "tabs": {
-        "commute": {
-          "label": "Daily Workforce Transit",
-          "tag": "Commute",
-          "dimension": "High-density daily employee transport and fixed routes.",
-          "capabilities": "Fixed-route optimization, automated shift scheduling, real-time vehicle tracking, and automated driver check-ins for corporate fleets and shuttle vendors.",
-          "audience": "Facilities, HR, And Daily Transport Operations Teams."
-        },
-        "travel": {
-          "label": "Multi-Modal Business Travel",
-          "tag": "UMP",
-          "dimension": "Long-distance intercity and multi-leg corporate travel.",
-          "capabilities": "Door-to-door itineraries pairing long-haul flights, intercity rail, and buses with first-mile/last-mile rides, backed by automated travel policy approvals.",
-          "audience": "Corporate Travel Managers, Procurement, And Business Travelers."
-        }
+      "commute": {
+        "dimension": "High-density daily employee transport and fixed routes.",
+        "capabilities": "Fixed-route optimization, automated shift scheduling, real-time vehicle tracking, and automated driver check-ins for corporate fleets and shuttle vendors.",
+        "audience": "Facilities, HR, And Daily Transport Operations Teams."
       }
     },
     "pillars": {
       "eyebrow": "Core Product Pillars",
-      "title": "Search. Govern. Reconcile.",
+      "title": "Track. Govern. Reconcile.",
       "items": {
-        "search": {
-          "tag": "Multi-Modal Search & Routing",
-          "title": "Door-to-Door Itinerary Engine",
-          "description": "Search flights, rail, intercity coaches, and local transfers in a single unified search. Alter one leg without losing linked pickup connections."
+        "command": {
+          "tag": "Command Center",
+          "title": "Live Operational Command",
+          "description": "Real-time visibility across routes, vehicles, and passengers from a single institutional dashboard."
         },
         "policy": {
           "tag": "Dynamic Policy Engine",
           "title": "Automated Governance & Approvals",
-          "description": "Set multi-level sign-offs and travel grade limits. Routine commutes and policy-compliant bookings go through instantly."
+          "description": "Set multi-level sign-offs and booking limits. Routine commutes and policy-compliant bookings go through instantly."
         },
         "audit": {
           "tag": "Fiscal Audit Engine",
           "title": "Line-Item Multi-Vendor Reconciliation",
-          "description": "Reconcile variable fuel costs, distance charges, and ticket fares across third-party vendors against original purchase orders before invoice generation."
+          "description": "Reconcile variable fuel costs and distance charges across third-party vendors against original purchase orders before invoice generation."
         }
       }
     },
@@ -154,66 +133,6 @@
         }
       }
     },
-    "travel": {
-      "eyebrow": "Feature Matrix",
-      "title": "One Platform, Three Views.",
-      "groups": {
-        "traveler": {
-          "label": "The App",
-          "title": "For Traveler",
-          "items": {
-            "everyMode": {
-              "title": "Every Mode, One Flow",
-              "description": "Search flights, rail, buses, and ground rides in one search without jumping between websites."
-            },
-            "roundTrips": {
-              "title": "Flexible Round Trips",
-              "description": "Book terminal and hotel rides in the same trip, and change any leg without canceling the rest."
-            },
-            "liveTracking": {
-              "title": "Live Schedule Tracking",
-              "description": "Receive immediate notifications if a flight or train is delayed so ground pickups update automatically."
-            }
-          }
-        },
-        "company": {
-          "label": "The Dashboard",
-          "title": "For Enterprise",
-          "items": {
-            "approval": {
-              "title": "Simple Approval Rules",
-              "description": "Set custom sign-off rules for different employee tiers while letting routine bookings go through instantly."
-            },
-            "budgets": {
-              "title": "Shared Corporate Budgets",
-              "description": "Fund central company accounts or assign individual travel limits by department."
-            },
-            "spend": {
-              "title": "Clear Spend Tracking",
-              "description": "Monitor active trips and real-time travel expenses without waiting for end-of-month spreadsheets."
-            }
-          }
-        },
-        "operations": {
-          "label": "The Back Office",
-          "title": "For Operations",
-          "items": {
-            "preview": {
-              "title": "Invoice Previews",
-              "description": "Review itemized costs for fare, fuel adjustments, and transfers before invoices are generated."
-            },
-            "audit": {
-              "title": "Automated Audit Checks",
-              "description": "Match variable ground costs and vendor rates against original purchase orders automatically."
-            },
-            "vendors": {
-              "title": "Vendor Management",
-              "description": "Track third-party transport partners, corporate vehicles, and driver rates in one portal."
-            }
-          }
-        }
-      }
-    },
     "about": {
       "eyebrow": "About Traflinq",
       "title": "Built for institutional scale.",
@@ -253,7 +172,7 @@
         },
         "rbac": {
           "title": "Role-Based Access Control (RBAC)",
-          "description": "Granular permissions tailored to admins, department leads, managers, and travelers."
+          "description": "Granular permissions tailored to admins, department leads, managers, and employees."
         },
         "auditLogs": {
           "title": "Immutable Audit Logs",
@@ -263,14 +182,14 @@
     },
     "cta": {
       "eyebrow": "The Transition",
-      "title": "Stop managing fragmented travel.",
+      "title": "Stop managing fragmented transport.",
       "titleMuted": "Start orchestrating movement.",
-      "description": "Book a 15-minute walkthrough tailored to how your enterprise handles commutes and travel."
+      "description": "Book a 15-minute walkthrough tailored to how your enterprise handles daily commutes."
     },
     "selfAuditFlow": {
       "badge": "2-Minute Self-Audit",
       "title": "Run a 2-Minute Self-Audit",
-      "subtext": "See how much your company can save on daily commutes and corporate travel—no sales call needed.",
+      "subtext": "See how much your company can save on daily commutes—no sales call needed.",
       "output": {
         "label": "Projected Annual Savings",
         "monthlySavings": "Est. monthly savings",
@@ -286,10 +205,6 @@
         "claim": "Claim These Savings",
         "helper": "Book a 15-minute executive review — no sales pitch.",
         "contactSales": "Prefer email? Contact sales"
-      },
-      "modes": {
-        "commute": "Daily Employee Commute",
-        "travel": "Corporate Business Travel Spend"
       },
       "commute": {
         "fields": {
@@ -319,39 +234,6 @@
           "tracking": {
             "title": "Tracking",
             "description": "Real-time visibility across all routes."
-          }
-        }
-      },
-      "travel": {
-        "fields": {
-          "monthlySpend": "Monthly Corporate Travel Budget ({currency})",
-          "monthlySpendPlaceholder": "e.g. {example}",
-          "second": "Active Business Travelers",
-          "secondPlaceholder": "e.g. 60",
-          "third": "Monthly Multi-Vendor Invoices",
-          "thirdPlaceholder": "e.g. 150"
-        },
-        "emptyPrompt": "Enter your monthly travel budget, travelers, and invoice volume to see your live savings.",
-        "rateHint": "up to 18%",
-        "metrics": {
-          "first": "Policy violation leakage prevented",
-          "second": "Manual reconciliation hours saved",
-          "third": "Vendor rate optimization yield",
-          "perMonth": "/ month",
-          "hours": "{hours} hrs / month"
-        },
-        "pillars": {
-          "cost": {
-            "title": "Policy Control",
-            "description": "Stop out-of-policy bookings before they're charged."
-          },
-          "convenience": {
-            "title": "Automated Reconciliation",
-            "description": "Match vendor invoices to purchase orders automatically."
-          },
-          "tracking": {
-            "title": "Spend Visibility",
-            "description": "Real-time view of every trip and traveler."
           }
         }
       }
@@ -691,7 +573,7 @@
   "careers": {
     "badge": "Careers",
     "title": "Help us build how <highlight>enterprises move</highlight>.",
-    "description": "We're a small team building the unified mobility platform for corporate commutes and travel. Join early, own big problems and ship to real fleets.",
+    "description": "We're a small team building the unified mobility platform for corporate commutes. Join early, own big problems and ship to real fleets.",
     "openRoles": "Open roles",
     "roles": {
       "fullstack": {
@@ -700,7 +582,7 @@
         "description": "Own the Traflinq platform end to end — from the web dashboards our customers run their operations on, to the APIs and data behind them.",
         "responsibilities": [
           "Ship features across the Next.js web platform (admin, company and vendor portals) and the NestJS APIs behind it, from database schema to UI.",
-          "Build Traflinq Travel: multi-modal search, bookings, wallets, approval policies and invoicing.",
+          "Build booking, approval-policy and invoicing workflows for corporate transport.",
           "Create live operational dashboards — maps, analytics charts and real-time trip tracking over WebSockets.",
           "Shape architecture, code review standards, CI/CD and engineering culture as one of the first engineers.",
           "Work directly with founders and customers to turn real operational problems into product."
@@ -721,9 +603,9 @@
       "backend": {
         "title": "Backend Engineer",
         "type": "Engineering",
-        "description": "Build and scale the services that run corporate commutes and travel — routing, live tracking, contracts, invoicing and vendor reconciliation.",
+        "description": "Build and scale the services that run corporate commutes — routing, live tracking, contracts, invoicing and vendor reconciliation.",
         "responsibilities": [
-          "Design and extend NestJS services for bookings, shuttle trips and routes, contracts, vendors and the travel module (search, wallets, approvals).",
+          "Design and extend NestJS services for bookings, shuttle trips and routes, contracts, vendors and approvals.",
           "Own the real-time location pipeline: Socket.IO gateways, geofencing, ETA calculation and distance accumulation, flushed safely to PostgreSQL.",
           "Evolve a large Prisma / PostgreSQL schema with safe migrations, solid indexing and well-tuned queries.",
           "Get money right: invoice generation (including PDFs), reconciliation against contracts and purchase orders, and fuel-variance detection.",
@@ -747,10 +629,10 @@
       "mobile": {
         "title": "React Native / Expo Developer",
         "type": "Engineering",
-        "description": "Build the Traflinq mobile app used by employees, chauffeurs and shuttle drivers every day — live tracking, rides, boarding and business travel.",
+        "description": "Build the Traflinq mobile app used by employees, chauffeurs and shuttle drivers every day — live tracking, rides and boarding.",
         "responsibilities": [
           "Build and maintain one role-based app with separate flows for employees, chauffeurs and shuttle drivers, using Expo Router.",
-          "Deliver ride requests and live trip tracking on maps, shuttle boarding with QR scanning, driver check-ins and business-travel booking.",
+          "Deliver ride requests and live trip tracking on maps, shuttle boarding with QR scanning and driver check-ins.",
           "Implement reliable background location tracking that balances accuracy and battery life.",
           "Add real-time updates with Socket.IO and push notifications, with state that survives flaky networks (Redux Toolkit, redux-persist).",
           "Ship through EAS: builds, over-the-air updates and App Store / Google Play releases.",
